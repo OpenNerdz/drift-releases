@@ -9,7 +9,7 @@ A local music player for Fedora with gapless playback, waveform seeking, search,
 Download the file ending in **.rpm**. Open it with your software installer or run the following command in your download folder, substituting the filename you downloaded.
 
 ```sh
-sudo dnf install ./drift-1.2.0-1.fc44.x86_64.rpm
+sudo dnf install ./drift-1.2.1-1.fc44.x86_64.rpm
 ```
 
 This installs the app, launcher, icon and dependencies. Open Drift from your desktop menu. Use **Settings → Music folders** to select your library. Format support depends on the codecs installed on your system.
@@ -30,7 +30,7 @@ Each RPM and standalone executable has a detached Ed25519 signature. Fedora’s 
 
 ```sh
 sha256sum drift.pub
-file=drift-1.2.0-1.fc44.x86_64.rpm
+file=drift-1.2.1-1.fc44.x86_64.rpm
 openssl pkeyutl -verify -rawin -pubin -inkey drift.pub -in "$file" -sigfile "$file.sig"
 ```
 
