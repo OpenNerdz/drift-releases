@@ -1,6 +1,6 @@
 # Drift
 
-A local music player for Fedora with gapless playback, waveform seeking, search, favourites and optional crossfades.
+A local music player for Fedora with gapless playback, waveform seeking, search, favourites, Smart Autoplay and optional crossfades.
 
 **[Download the latest Fedora 44 beta](https://github.com/OpenNerdz/drift-releases/releases/latest)** · x86-64 · PipeWire
 
@@ -9,7 +9,7 @@ A local music player for Fedora with gapless playback, waveform seeking, search,
 Download the file ending in **.rpm**. Open it with your software installer or run the following command in your download folder, substituting the filename you downloaded.
 
 ```sh
-sudo dnf install ./drift-1.1.0-1.fc44.x86_64.rpm
+sudo dnf install ./drift-1.2.0-1.fc44.x86_64.rpm
 ```
 
 This installs the app, launcher, icon and dependencies. Open Drift from your desktop menu. Use **Settings → Music folders** to select your library. Format support depends on the codecs installed on your system.
@@ -18,8 +18,9 @@ For an RPM installation, **Settings → Updates** opens the new release when an 
 
 ## Listening and browsing
 
-- Press **Ctrl+M** for a smaller set of controls and a text-only song list. Press it again to return. Drift remembers your layout.
-- Press **V** for the music visualiser or **N** for Now Playing. **Q** opens the queue.
+- Press **N** for Now Playing. Press **Q** to open the queue over your library.
+- Drag a song by its handle to preview its new position. Hold near the top or bottom to scroll. Press **Esc** to cancel.
+- **Smart Autoplay** continues with similar tracks from your local library when the queue ends. It starts enabled. Use the **Autoplay** switch in the queue or in **Settings → Playback** to turn it off.
 - Press **Ctrl+F** to search. Use the arrow keys to select a track, then **Enter** to play it or **Ctrl+Enter** to add it to the queue.
 - Press **F1** to see all shortcuts.
 
@@ -29,7 +30,7 @@ Each RPM and standalone executable has a detached Ed25519 signature. Fedora’s 
 
 ```sh
 sha256sum drift.pub
-file=drift-1.1.0-1.fc44.x86_64.rpm
+file=drift-1.2.0-1.fc44.x86_64.rpm
 openssl pkeyutl -verify -rawin -pubin -inkey drift.pub -in "$file" -sigfile "$file.sig"
 ```
 
